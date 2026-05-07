@@ -1,0 +1,63 @@
+﻿@model IEnumerable<TopCabinetsCorpWeb.Models.Producto>
+
+@{
+    ViewData["Title"] = "Inventario de Materiales";
+}
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="stat-card">
+        <div class="flex items-center gap-4">
+            <div class="stat-icon blue"><i class="fa-solid fa-cubes text-xl"></i></div>
+            <div>
+                <p class="stat-title">Total Productos</p>
+                <p class="stat-number">@Model.Count()</p>
+            </div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="flex items-center gap-4">
+            <div class="stat-icon red"><i class="fa-solid fa-triangle-exclamation text-xl"></i></div>
+            <div>
+                <p class="stat-title">Stock Bajo</p>
+                <p class="stat-number">@Model.Count(p => p.StockActual <= p.StockMinimo)</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="data-card">
+    <div class="data-header">
+        <h3 class="data-title">Productos de Marmolería</h3>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th class="text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+            <tbody>
+                @foreach (var producto in Model)
+                {
+                    <tr>
+                        <td class="font-bold text-main">@producto.Nombre</td>
+                        <td>@producto.Categoria?.Nombre</td>
+                        <td class="@(producto.StockActual <= producto.StockMinimo ? "text-danger" : "text-success") font-bold">
+                            @producto.StockActual un.
+                        </td>
+                        <td>@producto.PrecioUnitario.ToString("C")</td>
+                        <td class="text-right">
+                            <button class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

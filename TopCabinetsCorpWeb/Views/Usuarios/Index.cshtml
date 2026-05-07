@@ -1,0 +1,184 @@
+﻿@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div class="data-card">
+    <div class="data-header">
+        <h3 class="data-title">Lista de Usuarios</h3>
+        <button onclick="openModal()" class="btn btn-primary">
+            <i class="fa-solid fa-plus" style="margin-right: 0.5rem;"></i> Nuevo Usuario
+        </button>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="userModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <div class="modal-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+                <h3 class="modal-title" id="modal-title">Nuevo Usuario</h3>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.25rem;">Complete la información del usuario.</p>
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="userId">
+
+            <div class="input-group">
+                <label for="userName" class="input-label">Nombre</label>
+                <input type="text" id="userName" class="form-input" placeholder="Ej. John Doe">
+            </div>
+
+            <div class="input-group">
+                <label for="userEmail" class="input-label">Email</label>
+                <input type="email" id="userEmail" class="form-input" placeholder="ejemplo@correo.com">
+            </div>
+
+            <div class="input-group">
+                <label for="userRole" class="input-label">Rol</label>
+                <select id="userRole" class="form-input">
+                    <option value="Administrador">Administrador</option>
+                    <option value="Vendedor">Vendedor</option>
+                </select>
+            </div>
+
+            <div class="input-group" style="margin-bottom: 0;">
+                <label for="userStatus" class="input-label">Estado</label>
+                <select id="userStatus" class="form-input">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" onclick="saveUser()" class="btn btn-primary">Guardar</button>
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Datos Iniciales de Prueba
+        let users = [
+            { id: 1, name: 'Admin Sistema', email: 'admin@topcabinets.com', role: 'Administrador', status: 'Activo', initials: 'AD', color: 'blue' },
+            { id: 2, name: 'Juan Vendedor', email: 'juan@topcabinets.com', role: 'Vendedor', status: 'Activo', initials: 'JV', color: 'green' }
+        ];
+
+        function renderUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            users.forEach(user => {
+                const tr = document.createElement('tr');
+                const statusClass = user.status === 'Activo' ? 'success' : 'info';
+
+                tr.innerHTML = `
+                    <td style="padding: 1rem 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div class="avatar avatar-sm avatar-${user.color}">${user.initials}</div>
+                            <div>
+                                <p style="font-weight: 500; color: var(--text-main);">${user.name}</p>
+                                <p style="font-size: 0.75rem; color: var(--text-muted);">${user.email}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="padding: 1rem 1.5rem;">${user.role}</td>
+                    <td style="padding: 1rem 1.5rem;"><span class="status-badge ${statusClass}">${user.status}</span></td>
+                    <td style="padding: 1rem 1.5rem; text-align: right;">
+                        <button onclick="editUser(${user.id})" class="action-btn"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteUser(${user.id})" class="action-btn delete" style="margin-left: 0.75rem;"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function openModal(user = null) {
+            const modal = document.getElementById('userModal');
+            const title = document.getElementById('modal-title');
+
+            if (user) {
+                title.textContent = 'Editar Usuario';
+                document.getElementById('userId').value = user.id;
+                document.getElementById('userName').value = user.name;
+                document.getElementById('userEmail').value = user.email;
+                document.getElementById('userRole').value = user.role;
+                document.getElementById('userStatus').value = user.status;
+            } else {
+                title.textContent = 'Nuevo Usuario';
+                document.getElementById('userId').value = '';
+                document.getElementById('userName').value = '';
+                document.getElementById('userEmail').value = '';
+                document.getElementById('userRole').value = 'Administrador';
+                document.getElementById('userStatus').value = 'Activo';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('userModal').classList.remove('active');
+        }
+
+        function saveUser() {
+            const id = document.getElementById('userId').value;
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const role = document.getElementById('userRole').value;
+            const status = document.getElementById('userStatus').value;
+
+            if (!name || !email) {
+                alert('Por favor complete todos los campos requeridos.');
+                return;
+            }
+
+            if (id) {
+                const index = users.findIndex(u => u.id == id);
+                if (index !== -1) {
+                    users[index] = { ...users[index], name, email, role, status };
+                }
+            } else {
+                const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+                const colors = ['blue', 'purple', 'green', 'yellow', 'red', 'indigo'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                users.push({ id: Date.now(), name, email, role, status, initials, color });
+            }
+
+            renderUsers();
+            closeModal();
+        }
+
+        function editUser(id) {
+            const user = users.find(u => u.id === id);
+            if (user) openModal(user);
+        }
+
+        function deleteUser(id) {
+            if (confirm('¿Estás seguro de que deseas eliminar este usuario?')) {
+                users = users.filter(u => u.id !== id);
+                renderUsers();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderUsers);
+    </script>
+}

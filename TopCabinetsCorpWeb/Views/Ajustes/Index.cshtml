@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Configuración del Sistema";
+}
+
+<div class="card" style="max-width: 42rem;">
+    <h3 class="text-xl font-bold text-main mb-6">Perfil de Usuario</h3>
+    <form>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="input-group">
+                <label class="input-label">Nombre</label>
+                <input type="text" value="Admin" class="form-input">
+            </div>
+            <div class="input-group">
+                <label class="input-label">Apellido</label>
+                <input type="text" value="User" class="form-input">
+            </div>
+        </div>
+        <div class="input-group mb-6">
+            <label class="input-label">Correo Electrónico</label>
+            <input type="email" value="admin@topcabinets.com" class="form-input">
+        </div>
+        <div class="input-group mb-6">
+            <label class="input-label">Contraseña Actual</label>
+            <input type="password" placeholder="********" class="form-input">
+        </div>
+        <div class="pt-4">
+            <button type="button" class="btn btn-primary font-bold">Guardar Cambios</button>
+        </div>
+    </form>
+</div>

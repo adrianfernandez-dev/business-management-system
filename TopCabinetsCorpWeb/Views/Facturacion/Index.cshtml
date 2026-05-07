@@ -1,0 +1,44 @@
+﻿@{
+    ViewData["Title"] = "Facturación";
+}
+
+<div class="data-card mb-6">
+    <div class="data-header">
+        <h3 class="data-title">Historial de Facturas</h3>
+        <button class="btn btn-primary text-sm">
+            <i class="fa-solid fa-file-circle-plus" style="margin-right: 0.5rem;"></i> Nueva Factura
+        </button>
+    </div>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Nº Factura</th>
+                    <th>Cliente</th>
+                    <th>Fecha</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th class="text-right">Descargar</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="font-bold text-main">INV-2023-001</td>
+                    <td>Empresa ABC S.A.</td>
+                    <td>01 Nov, 2023</td>
+                    <td>$5,400.00</td>
+                    <td><span class="status-badge success">Pagada</span></td>
+                    <td class="text-right"><button class="action-btn"><i class="fa-solid fa-download"></i> PDF</button></td>
+                </tr>
+                <tr>
+                    <td class="font-bold text-main">INV-2023-002</td>
+                    <td>Juan Pérez</td>
+                    <td>05 Nov, 2023</td>
+                    <td>$250.00</td>
+                    <td><span class="status-badge warning">Pendiente</span></td>
+                    <td class="text-right"><button class="action-btn"><i class="fa-solid fa-download"></i> PDF</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
